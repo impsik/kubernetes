@@ -24,8 +24,8 @@
       src: "conf_template.j2"
       dest: "./{{ hostname }}.yml"
   
-  - name: "Build up cluster using: rke up --config /scripts/output.yaml.yml - it will take some time!"
-    shell: rke up --config /scripts/{{ hostname }}.yml
+  - name: "Build up cluster using: rke up --config {{ hostname }}.yml - it will take some time!"
+    shell: rke up --config ./{{ hostname }}.yml
     delegate_to: localhost
 
   - name: "Add rancher chart repo"
